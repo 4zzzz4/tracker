@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Добавить новую транзакцию</h1>
+
+<form method="POST" style="max-width: 500px;">
+    <div style="margin-bottom: 15px;">
+        <label style="display: block; margin-bottom: 5px; font-weight: bold;">Тип транзакции:</label>
+        <select name="type" required style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+            <option value="income">Доход</option>
+            <option value="expense">Расход</option>
+        </select>
+    </div>
+    
+    <div style="margin-bottom: 15px;">
+        <label style="display: block; margin-bottom: 5px; font-weight: bold;">Категория:</label>
+        <select name="category" required style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+            <optgroup label="Доходы">
+                <option value="Зарплата">Зарплата</option>
+                <option value="Фриланс">Фриланс</option>
+                <option value="Подарки">Подарки</option>
+                <option value="Инвестиции">Инвестиции</option>
+                <option value="Другое">Другое</option>
+            </optgroup>
+            <optgroup label="Расходы">
+                <option value="Продукты">Продукты</option>
+                <option value="Транспорт">Транспорт</option>
+                <option value="Развлечения">Развлечения</option>
+                <option value="Одежда">Одежда</option>
+                <option value="Здоровье">Здоровье</option>
+                <option value="Образование">Образование</option>
+                <option value="Коммунальные услуги">Коммунальные услуги</option>
+                <option value="Другое">Другое</option>
+            </optgroup>
+        </select>
+    </div>
+    
+    <div style="margin-bottom: 15px;">
+        <label style="display: block; margin-bottom: 5px; font-weight: bold;">Сумма:</label>
+        <input type="number" name="amount" step="0.01" min="0" required 
+               style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+    </div>
+    
+    <div style="margin-bottom: 15px;">
+        <label style="display: block; margin-bottom: 5px; font-weight: bold;">Описание (необязательно):</label>
+        <textarea name="description" rows="3" 
+                  style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"></textarea>
+    </div>
+    
+    <button type="submit" class="btn">Добавить транзакцию</button>
+    <a href="{{ url_for('index') }}" class="btn" style="background: #6c757d;">Отмена</a>
+</form>
+{% endblock %}
